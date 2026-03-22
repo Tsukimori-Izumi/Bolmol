@@ -1,0 +1,396 @@
+:root {
+    --bg-color: #ffffff;
+    --text-color: #333333;
+    --border-color: #e2e8f0;
+    --primary-color: #177196;   /* Base Color */
+    --primary-hover: #125a78;   /* Base Color Darkened */
+    --secondary-color: #a4d0df; /* Main Color */
+    --accent-color: #edb268;    /* Accent Color */
+    --handle-color: var(--accent-color); /* 2.2.1.1.4.1.2.2.2 */
+    --toolbar-bg: #f8fafc;
+    --chart-bg: #ffffff;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+.gantt-container {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 50px);
+    border: 1px solid var(--border-color);
+    box-sizing: border-box;
+}
+
+.project-bar {
+    height: 48px;
+    background-color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    padding: 0 24px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    justify-content: flex-start;
+    gap: 32px;
+}
+
+.project-logo {
+    margin-left: 48px;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    user-select: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.project-bar:hover .project-logo {
+    opacity: 1;
+}
+
+/* 2.1.1. プロジェクトの名前を編集可能に */
+.project-name {
+    color: white;
+    font-size: 1.25rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    cursor: text;
+    transition: background-color 0.2s;
+}
+.project-name:hover, .project-name:focus {
+    background-color: rgba(255,255,255,0.1);
+    outline: none;
+}
+
+/* 2.1.2 文字サイズ変更ボタン */
+.font-size-controls {
+    display: flex;
+    gap: 8px;
+}
+.font-size-controls button {
+    background-color: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: white;
+    padding: 4px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 600;
+}
+.font-size-controls button:hover {
+    background-color: rgba(255,255,255,0.3);
+}
+
+.project-bar-controls {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.file-controls {
+    display: flex;
+    gap: 8px;
+}
+
+.file-controls button {
+    background-color: white;
+    border: 1px solid var(--border-color);
+    color: var(--primary-color);
+    padding: 4px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+.file-controls button:hover {
+    background-color: #f1f5f9;
+}
+
+
+/* 2.2.1.2.x タスク詳細ペイン (右ペイン) */
+.detail-pane {
+    position: fixed;
+    top: 100px; /* プロジェクトバー + ツールバー */
+    right: -320px;
+    width: 320px;
+    height: calc(100% - 120px);
+    background: white;
+    box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+    z-index: 1000;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    border-top-left-radius: 12px;
+    border-bottom-left-radius: 12px;
+    overflow-y: auto;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.detail-pane.open {
+    right: 0;
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.detail-header h3 {
+    margin: 0;
+    color: var(--base-color);
+}
+
+#close-detail {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #94a3b8;
+}
+
+.field {
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+}
+
+.field-row {
+    display: flex;
+    gap: 12px;
+}
+
+.field label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #64748b;
+    margin-bottom: 6px;
+}
+
+.field input, .field select, .field textarea {
+    padding: 8px 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    font-size: 13px;
+    transition: border-color 0.2s;
+}
+
+.field input:focus {
+    border-color: var(--accent-color);
+    outline: none;
+}
+
+.primary-btn {
+    margin-top: auto;
+    background: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: filter 0.2s;
+}
+
+.primary-btn:hover {
+    filter: brightness(0.95);
+}
+
+.checklist-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.checklist-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.checklist-item input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+.checklist-item span {
+    flex: 1;
+    font-size: 13px;
+    color: #475569;
+}
+
+.checklist-item .btn-remove {
+    background: none;
+    border: none;
+    color: #cbd5e1;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 2px 6px;
+}
+
+.checklist-item .btn-remove:hover {
+    color: #ef4444;
+}
+
+.checklist-add {
+    display: flex;
+    gap: 8px;
+}
+
+.checklist-add input {
+    flex: 1;
+}
+
+.checklist-add button {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.field select {
+    background-color: white;
+}
+.toolbar {
+    display: flex;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: var(--toolbar-bg);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.display-unit-group {
+    display: flex;
+    gap: 8px;
+}
+
+.unit-btn {
+    padding: 6px 12px;
+    border: 1px solid var(--border-color);
+    background-color: white;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+.unit-btn:hover {
+    background-color: #f1f5f9;
+}
+
+.unit-btn.active {
+    background-color: var(--accent-color);
+    color: white;
+    border-color: var(--accent-color);
+}
+
+.chart-container {
+    flex: 1;
+    overflow: auto;
+    background-color: var(--chart-bg);
+    box-sizing: border-box;
+}
+
+svg {
+    border: 1px solid var(--border-color);
+    display: block;
+    user-select: none; /* 2.2.1.1.3 文字選択できないようにする */
+}
+
+/* 3. 切り替えや入力など，ユーザーの操作を受けて，UIがアニメーションすること */
+rect, path, circle {
+    transition: all 0.3s ease-out;
+}
+
+/* ドラッグ中はアニメーションをオフにする（カクつき防止） */
+.dragging rect, .dragging path, .dragging circle {
+    transition: none !important;
+}
+
+/* 削除確認カスタムモーダルのスタイル */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.modal-content {
+    background-color: white;
+    padding: 24px 32px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    text-align: center;
+    min-width: 320px;
+}
+
+.modal-content p {
+    margin-top: 0;
+    margin-bottom: 24px;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--text-color);
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.modal-actions button {
+    padding: 10px 24px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+.btn-primary {
+    background-color: #ef4444; /* Alert red */
+    color: white;
+}
+.btn-primary:hover {
+    background-color: #dc2626;
+}
+
+.btn-secondary {
+    background-color: #f1f5f9;
+    color: var(--text-color);
+}
+.btn-secondary:hover {
+    background-color: #e2e8f0;
+}
